@@ -22,27 +22,27 @@ for p in properties:
     try:
         PROPERT_NAME.append(p.get('PROP_NAME'))
     except:
-        PROPERT_NAME.append(None)
+        PROPERT_NAME.append(p.get('location').get('projectName'))
 
     try:
         LOCALITY.append(p.get('LOCALITY'))
     except:
-        LOCALITY.append(None)
+        LOCALITY.append(p.get('location').get('localityName'))
 
     try:
         CITY.append(p.get('CITY'))
     except:
-        CITY.append(None)
+        CITY.append(p.get('location').get('cityName'))
 
     try:
         MAX_PRICE.append(p.get('MAX_PRICE'))
     except:
-        MAX_PRICE.append(None)
+        MAX_PRICE.append(p.get('configSummary').get('cards')[0].get('price').get('max'))
 
     try:
         MIN_PRICE.append(p.get('MIN_PRICE'))
     except:
-        MIN_PRICE.append(None)
+        MIN_PRICE.append(p.get('configSummary').get('cards')[0].get('price').get('max'))
 
     try:
         PRICE_PER_UNIT_AREA.append(p.get('PRICE_PER_UNIT_AREA'))
@@ -52,22 +52,23 @@ for p in properties:
     try:
         LATITUDE.append(p.get('MAP_DETAILS').get('LATITUDE'))
     except:
-        LATITUDE.append(None)
+        LATITUDE.append(p.get('location').get('latitude'))
 
     try:
         LONGITUDE.append(p.get('MAP_DETAILS').get('LONGITUDE'))
     except:
-        LONGITUDE.append(None)
+        LONGITUDE.append(p.get('location').get('longitude'))
 
     try:
         MAX_AREA.append(p.get('MAX_AREA'))
     except:
-        MAX_AREA.append(None)
+        MAX_AREA.append(p.get('configSummary').get('cards')[0].get('area').get('max'))
 
     try:
         MIN_AREA.append(p.get('MIN_AREA'))
     except:
-        MIN_AREA.append(None)
+        x = p.get('configSummary').get('cards')
+        MIN_AREA.append(x[0].get('area').get('max'))
 
 
 
